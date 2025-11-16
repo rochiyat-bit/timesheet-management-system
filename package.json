@@ -1,0 +1,32 @@
+{
+  "name": "timesheet-management-system",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Enterprise Timesheet Management System",
+  "workspaces": [
+    "apps/frontend",
+    "apps/backend",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "concurrently \"npm run dev:frontend\" \"npm run dev:backend\"",
+    "dev:frontend": "cd apps/frontend && npm run dev",
+    "dev:backend": "cd apps/backend && bun run dev",
+    "build": "npm run build:frontend && npm run build:backend",
+    "build:frontend": "cd apps/frontend && npm run build",
+    "build:backend": "cd apps/backend && bun run build",
+    "test": "npm run test:frontend && npm run test:backend",
+    "test:frontend": "cd apps/frontend && npm run test",
+    "test:backend": "cd apps/backend && bun test",
+    "docker:build": "docker-compose build",
+    "docker:up": "docker-compose up -d",
+    "docker:down": "docker-compose down",
+    "db:migrate": "cd apps/backend && bunx prisma migrate dev",
+    "db:generate": "cd apps/backend && bunx prisma generate",
+    "db:studio": "cd apps/backend && bunx prisma studio",
+    "db:seed": "cd apps/backend && bun run seed"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
